@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "TuniGron",
+    "slug": "tunigron-sauve-la-decharge",
+    "version": "2.0.0",
+    "sdkVersion": "58.0.0",
+    "orientation": "portrait",
+    "icon": "./public/assets/aistudio/01_TuniGron_App_Icon_1x1_HD_55ddb068.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "entryPoint": "./expo-entry.js",
+    "splash": {
+      "image": "./public/assets/aistudio/01_TuniGron_App_Icon_1x1_HD_55ddb068.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#042f2e"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "tn.vagateam.tunigron",
+      "infoPlist": {
+        "CFBundleDisplayName": "TuniGrön",
+        "UIStatusBarStyle": "UIStatusBarStyleLightContent",
+        "UIViewControllerBasedStatusBarAppearance": true
+      }
+    },
+    "android": {
+      "package": "tn.vagateam.tunigron",
+      "adaptiveIcon": {
+        "foregroundImage": "./public/assets/aistudio/01_TuniGron_App_Icon_1x1_HD_55ddb068.png",
+        "backgroundColor": "#042f2e"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./public/assets/aistudio/01_TuniGron_App_Icon_1x1_HD_55ddb068.png"
+    },
+    "extra": {
+      "team": "Vaga Team - ISET Béja & ISLAIB Béja (Green Hackathon)",
+      "offlineFirst": true
+    }
+  }
+}

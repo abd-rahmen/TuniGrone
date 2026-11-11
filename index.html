@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <script>
+      (function () {
+        function makeFetchWritable(target) {
+          if (!target) return;
+          try {
+            var desc = Object.getOwnPropertyDescriptor(target, 'fetch');
+            if (desc && desc.configurable && (desc.get || desc.writable === false)) {
+              var currentVal = typeof window.fetch === 'function' ? window.fetch.bind(window) : desc.value;
+              var origGet = desc.get;
+              Object.defineProperty(target, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function () {
+                  return currentVal || (origGet ? origGet.call(this) : undefined);
+                },
+                set: function (fn) {
+                  if (typeof fn === 'function') {
+                    currentVal = fn;
+                  }
+                },
+              });
+            }
+          } catch (e) {}
+        }
+
+        makeFetchWritable(window);
+        if (typeof Window !== 'undefined' && Window.prototype) {
+          makeFetchWritable(Window.prototype);
+        }
+
+        try {
+          var origDefineProperty = Object.defineProperty;
+          Object.defineProperty = function (obj, prop, descriptor) {
+            if (
+              prop === 'fetch' &&
+              (obj === window || (typeof Window !== 'undefined' && obj === Window.prototype)) &&
+              descriptor
+            ) {
+              var patched = Object.assign({}, descriptor);
+              patched.configurable = true;
+              if (patched.get && !patched.set) {
+                var customFn = null;
+                var origGetter = patched.get;
+                patched.get = function () {
+                  return customFn || origGetter.call(this);
+                };
+                patched.set = function (fn) {
+                  if (typeof fn === 'function') {
+                    customFn = fn;
+                  }
+                };
+              } else if (patched.writable === false) {
+                patched.writable = true;
+              }
+              return origDefineProperty.call(Object, obj, prop, patched);
+            }
+            return origDefineProperty.call(Object, obj, prop, descriptor);
+          };
+        } catch (e) {}
+
+        window.addEventListener(
+          'error',
+          function (ev) {
+            if (
+              ev &&
+              ((ev.filename && ev.filename.indexOf('chrome-extension://') === 0) ||
+                (ev.message && ev.message.indexOf('Cannot set property fetch') !== -1))
+            ) {
+              ev.stopImmediatePropagation();
+              ev.preventDefault();
+              return false;
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>TuniGrön - Sauve la Décharge</title>
+    <meta name="description" content="La carte qui verdit à chaque tri — Jeu mobile éducatif de tri sélectif en Tunisie par Vaga Team (ISET Béja & ISLAIB Béja)." />
+    <meta property="og:title" content="TuniGrön - Sauve la Décharge" />
+    <meta property="og:description" content="La carte qui verdit à chaque tri — Jeu mobile éducatif de tri sélectif en Tunisie par Vaga Team (ISET Béja & ISLAIB Béja)." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TuniGrön" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/01_TuniGron_App_Icon_1x1_HD_55ddb068.png" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/01_TuniGron_App_Icon_1x1_HD_55ddb068.png" />
+  </head>
+  <body class="bg-slate-950 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

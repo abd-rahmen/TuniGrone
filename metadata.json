@@ -1,0 +1,6 @@
+{
+  "name": "TuniGrön - Sauve la Décharge",
+  "description": "La carte qui verdit à chaque tri — Jeu éducatif de tri sélectif par Vaga Team (ISET Béja & ISLAIB Béja) pour le Green Hackathon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
