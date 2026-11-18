@@ -1,6 +1,5 @@
 # TuniGrön - Sauve la Décharge
-**"La carte qui verdit à chaque tri"**  
-Conçu par **Vaga Team (ISET Béja & ISLAIB Béja)** pour le **Green Hackathon**.
+**"La carte qui verdit à chaque tri"** .
 
 Jeu mobile éducatif (React + TypeScript + Tailwind CSS) 100% hors-ligne, installable en PWA et prêt à être compilé en application native Android / iOS avec Capacitor.
 
