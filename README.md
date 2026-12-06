@@ -3,9 +3,7 @@
 *La carte qui verdit à chaque tri.*
  
 TuniGrön is an educational waste-sorting game set in Tunisia. You sort items on a conveyor belt into the right bin, turn the sorted material into recycled goods in a workshop, deliver orders to cities across the country, and watch the map of Tunisia turn green as you go. The interface is in French and Arabic, and the whole game runs offline.
- 
-It was built by Vaga Team (ISET Béja and ISLAIB Béja) for the Green Hackathon.
- 
+  
 <p>
   <img src="public/assets/aistudio/03_Ecran_Carte_Tunisie_9x16_HD_070cce9a.png" alt="Map of Tunisia design mockup" width="200" />
   <img src="public/assets/aistudio/05_Ecran_Gameplay_Tapis_Roulant_9x16_HD_72cf5d58.png" alt="Conveyor belt gameplay design mockup" width="200" />
